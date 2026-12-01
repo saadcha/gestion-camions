@@ -1,0 +1,192 @@
+{
+  "info": {
+    "_postman_id": "b7721b8b-e431-43d6-a1ef-a07372c6059e",
+    "name": "API Gestion Camions",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59040325",
+    "_collection_link": "https://go.postman.co/collection/59040325-b7721b8b-e431-43d6-a1ef-a07372c6059e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1. POST - Créer un camion",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+              "const d = pm.response.json();",
+              "pm.test(\"Le camion créé a les bonnes données\", () => {",
+              "  pm.expect(d.marque).to.eql(\"Volvo\");",
+              "  pm.expect(d.etat).to.eql(\"en service\");",
+              "});",
+              "pm.collectionVariables.set(\"camion_id\", d._id || d.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"marque\": \"Volvo\", \"modele\": \"FH16\", \"capacite\": 18.5 }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/camions/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "camions",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. GET - Lire le camion",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"C'est le bon camion\", () => pm.expect(pm.response.json().modele).to.eql(\"FH16\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/camions/{{camion_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "camions",
+            "{{camion_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. PUT - Modifier le camion",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"L'état est modifié\", () => pm.expect(pm.response.json().etat).to.eql(\"en réparation\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"etat\": \"en réparation\" }",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/camions/{{camion_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "camions",
+            "{{camion_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. DELETE - Supprimer le camion",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/camions/{{camion_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "camions",
+            "{{camion_id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. GET - Camion supprimé introuvable",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Code 404 après suppression\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/camions/{{camion_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "camions",
+            "{{camion_id}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": ""
+    },
+    {
+      "key": "camion_id",
+      "value": ""
+    }
+  ]
+}
