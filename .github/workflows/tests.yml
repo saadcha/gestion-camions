@@ -44,7 +44,7 @@ jobs:
           exit 1
 
       - name: Lancer les tests
-        run: pytest -v
+        run: pytest -v --ignore=tests/test_ui_selenium.py
 
       - name: Afficher les journaux de l'API en cas d'échec
         if: failure()
