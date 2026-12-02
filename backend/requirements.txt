@@ -1,9 +1,8 @@
-beanie<=1.22.5
-pydantic<2.0.0
-fastapi-users-db-beanie==4.0.0
-fastapi-users
 fastapi
+fastapi-users[beanie]
+beanie
 motor
+pydantic[email]<2
+python-jose[cryptography]
+passlib[bcrypt]
 uvicorn
-python-multipart
-email-validator
