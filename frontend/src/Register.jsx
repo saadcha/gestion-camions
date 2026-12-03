@@ -13,7 +13,7 @@ export default function Register({ onRegister, onSwitchToLogin }) {
     setError("");
     setSuccess(false);
     try {
-      const response = await fetch("http://localhost:8000/auth/users", {
+      const response = await fetch("http://localhost:8000/auth/jwt/register", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
